@@ -30,14 +30,14 @@ class AuthController extends Controller
             'password'=>$request->password
         ];
 
-        // if(Auth::attempt($infoLogin)){
-        //     // echo 'sukses';
-        //     return view('pages.beranda');
-        // }
-        // else{
-        //     // echo 'usename dan password salah';
-        //     return redirect('')->withErrors('Username dan password tidak sesuai')->withInput();
-        // }
+        if(Auth::attempt($infoLogin)){
+            // echo 'sukses';
+            return view('pages.beranda');
+        }
+        else{
+            // echo 'usename dan password salah';
+            return redirect('')->withErrors('Username dan password tidak sesuai')->withInput();
+        }
 
         if(Auth::attempt($infoLogin)){
 
